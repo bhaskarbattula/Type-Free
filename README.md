@@ -26,6 +26,7 @@ Hand-written-text/
 ├── main.py             # Standalone OpenCV digit demo
 ├── train_model.py      # Trains digit_model.keras on MNIST
 ├── train_letters.py    # Downloads EMNIST Letters and trains letter_model.keras
+├── train_text.py       # Downloads EMNIST ByClass and trains text_model.keras
 ├── digit_model.keras
 ├── letter_model.keras
 ├── text_model.keras
@@ -35,7 +36,7 @@ Hand-written-text/
 └── README.md
 ```
 
-Model files are committed because the app needs them at runtime. `text_model.keras` was trained with a separate EMNIST ByClass script not included in this repo.
+Model files are committed because the app needs them at runtime.
 
 ## Setup and Run
 
@@ -136,7 +137,7 @@ Errors:
 
 - `digit_model.keras`: MNIST CNN — Conv(32) → Conv(64) → Dense(128) → Dense(10). Trained by `train_model.py` for 1 epoch.
 - `letter_model.keras`: EMNIST Letters CNN — same style, Dense(26). Trained by `train_letters.py` for 1 epoch. Expects transposed EMNIST IDX orientation.
-- `text_model.keras`: EMNIST ByClass CNN — Conv(32/64/96) → Dense(192) → Dropout(0.3) → Dense(62), 252,254 parameters. Trained up to 10 epochs with balanced per-class sampling (4,000/class); best validation accuracy 80.2%. Held-out test: digits 89.4%, uppercase 85.2%, lowercase 63.0%.
+- `text_model.keras`: EMNIST ByClass CNN — Conv(32/64/96) → Dense(192) → Dropout(0.3) → Dense(62), 252,254 parameters. Trained by `train_text.py` (downloads the dataset to `~/.cache/emnist/idx/` if missing) for up to 10 epochs with balanced per-class sampling (4,000/class); best validation accuracy 80.2%. Held-out test: digits 89.4%, uppercase 85.2%, lowercase 63.0%.
 
 ## Known Limitations
 
